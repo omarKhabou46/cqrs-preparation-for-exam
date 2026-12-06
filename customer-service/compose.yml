@@ -1,0 +1,9 @@
+services:
+  axonserver:
+    image: axoniq/axonserver:latest
+    container_name: axon
+    environment:
+      - 'AXONIQ_AXONSERVER_STANDALONE=TRUE'
+    ports:
+      - '8024:8024'
+      - '8124:8124'
