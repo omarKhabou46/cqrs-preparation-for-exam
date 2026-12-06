@@ -2,7 +2,7 @@ package com.enset.orderservice.enumiration;
 
 public enum OrderStatus {
     CREATED,
-    ACITIVATED,
+    CONFIREMED,
     ABANDONED,
-    DELIVERED
+    PENDING, CONFIRMED, DELIVERED
 }

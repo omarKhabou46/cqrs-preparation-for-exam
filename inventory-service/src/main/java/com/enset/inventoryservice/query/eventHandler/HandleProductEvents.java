@@ -2,6 +2,7 @@ package com.enset.inventoryservice.query.eventHandler;
 
 import com.enset.inventoryservice.events.CreateCategoryEvent;
 import com.enset.inventoryservice.events.CreateProductEvent;
+import com.enset.inventoryservice.events.ProductReservedEvent;
 import com.enset.inventoryservice.query.dao.CategoryRepo;
 import com.enset.inventoryservice.query.dao.ProductRepo;
 import com.enset.inventoryservice.query.entite.Category;
@@ -31,6 +32,14 @@ public class HandleProductEvents {
                 .category(category)
                 .build();
 
+        productRepo.save(product);
+    }
+
+
+    @EventHandler
+    public void handleReserveProductEvent(ProductReservedEvent productReservedEvent) {
+        Product product = productRepo.findById(productReservedEvent.productId()).get();
+        product.setQuantity(product.getQuantity() - productReservedEvent.quantity());
         productRepo.save(product);
     }
 
