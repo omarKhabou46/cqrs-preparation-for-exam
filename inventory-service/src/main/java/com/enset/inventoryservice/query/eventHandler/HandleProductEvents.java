@@ -6,6 +6,7 @@ import com.enset.inventoryservice.query.dao.CategoryRepo;
 import com.enset.inventoryservice.query.dao.ProductRepo;
 import com.enset.inventoryservice.query.entite.Category;
 import com.enset.inventoryservice.query.entite.Product;
+import com.enset.shared.ProductReservedEvent;
 import lombok.RequiredArgsConstructor;
 import org.axonframework.eventhandling.EventHandler;
 import org.springframework.stereotype.Component;
@@ -31,6 +32,14 @@ public class HandleProductEvents {
                 .category(category)
                 .build();
 
+        productRepo.save(product);
+    }
+
+
+    @EventHandler
+    public void handleReserveProductEvent(ProductReservedEvent productReservedEvent) {
+        Product product = productRepo.findById(productReservedEvent.productId()).get();
+        product.setQuantity(product.getQuantity() - productReservedEvent.quantity());
         productRepo.save(product);
     }
 
