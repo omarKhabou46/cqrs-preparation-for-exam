@@ -1,10 +1,10 @@
 package com.enset.orderservice.command.Aggregate;
 
-import com.enset.orderservice.commands.ConfiremedOrderCommand;
-import com.enset.orderservice.commands.CreateOrderCommand;
-import com.enset.orderservice.enumiration.OrderStatus;
+import com.enset.orderservice.command.commands.ConfiremedOrderCommand;
+import com.enset.orderservice.command.commands.CreateOrderCommand;
 import com.enset.orderservice.events.ConfirmedOrderEvent;
-import com.enset.orderservice.events.CreateOrderEvent;
+import com.enset.shared.CreateOrderEvent;
+import com.enset.shared.enumiration.OrderStatus;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import org.axonframework.commandhandling.CommandHandler;

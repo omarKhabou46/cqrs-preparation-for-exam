@@ -1,5 +1,7 @@
 package com.enset.orderservice.query.controller;
 
+import com.enset.orderservice.query.dtos.OrdersDTOResponse;
+import com.enset.orderservice.query.queries.GetAllOrders;
 import lombok.RequiredArgsConstructor;
 import org.axonframework.queryhandling.QueryGateway;
 import org.springframework.web.bind.annotation.GetMapping;

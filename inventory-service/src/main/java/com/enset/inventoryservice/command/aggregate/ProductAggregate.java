@@ -4,7 +4,8 @@ import com.enset.inventoryservice.command.commands.CreateProductCommand;
 import com.enset.inventoryservice.command.commands.ReserveProductCommand;
 import com.enset.inventoryservice.events.CreateProductEvent;
 import com.enset.inventoryservice.events.ProductReservationRejectedEvent;
-import com.enset.inventoryservice.events.ProductReservedEvent;
+//import com.enset.inventoryservice.events.ProductReservedEvent;
+import com.enset.shared.ProductReservedEvent;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import org.axonframework.commandhandling.CommandHandler;
@@ -25,6 +26,7 @@ public class ProductAggregate {
 
     @CommandHandler
     public ProductAggregate(CreateProductCommand createProductCommand) {
+
         AggregateLifecycle.apply(new CreateProductEvent(
                 createProductCommand.id(),
                 createProductCommand.produitDTO().name(),
@@ -38,6 +40,7 @@ public class ProductAggregate {
 
     @EventSourcingHandler
     public void handle(CreateProductEvent createProductEvent) {
+
         productId = createProductEvent.id();
         quantity = createProductEvent.quantity();
         unitPrice = createProductEvent.price();
@@ -46,7 +49,6 @@ public class ProductAggregate {
 
     @CommandHandler
     public void handleReserProductCommand(ReserveProductCommand reserveProductCommand) {
-
         if (quantity >= reserveProductCommand.quantity()) {
             AggregateLifecycle.apply(new ProductReservedEvent(
                     reserveProductCommand.productId(),

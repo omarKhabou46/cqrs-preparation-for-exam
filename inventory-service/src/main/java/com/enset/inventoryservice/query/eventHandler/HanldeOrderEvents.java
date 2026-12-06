@@ -1,10 +1,10 @@
 package com.enset.inventoryservice.query.eventHandler;
 
 import com.enset.inventoryservice.command.commands.ReserveProductCommand;
-import com.enset.inventoryservice.events.order.CreateOrderEvent;
-import com.enset.inventoryservice.query.dao.ProductRepo;
-import com.enset.inventoryservice.query.dtos.order.ItemsDTO;
-import com.enset.inventoryservice.query.entite.Product;
+//import com.enset.inventoryservice.events.order.CreateOrderEvent;
+//import com.enset.inventoryservice.events.order.ItemsDTO;
+import com.enset.shared.CreateOrderEvent;
+import com.enset.shared.ItemsDTO;
 import lombok.RequiredArgsConstructor;
 import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.axonframework.eventhandling.EventHandler;
@@ -20,7 +20,8 @@ public class HanldeOrderEvents {
 
     @EventHandler
     public void handleCreateOrderEvent(CreateOrderEvent createOrderEvent) {
-
+        System.out.println("========== EVENT RECU DANS INVENTORY ==========");
+        System.out.println("Order ID: " + createOrderEvent.id());
         Set<ItemsDTO> itemsDTOS = createOrderEvent.itemsDTOS();
 
         for (ItemsDTO item: itemsDTOS) {
@@ -28,8 +29,7 @@ public class HanldeOrderEvents {
                     new ReserveProductCommand(
                             item.productId(),
                             createOrderEvent.id(),
-                            item.quantity(),
-                            true
+                            item.quantity()
                     );
             commandGateway.send(command);
         }

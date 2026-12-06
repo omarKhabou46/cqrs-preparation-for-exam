@@ -1,13 +1,16 @@
 package com.enset.orderservice.query.eventHandler;
 
-import com.enset.orderservice.commands.ConfiremedOrderCommand;
+import com.enset.orderservice.command.commands.ConfiremedOrderCommand;
 import com.enset.orderservice.enumiration.OrderStatus;
-import com.enset.orderservice.events.CreateOrderEvent;
-import com.enset.orderservice.events.ProductReservedEvent;
+//import com.enset.orderservice.events.CreateOrderEvent;
+//import com.enset.orderservice.events.ProductReservedEvent;
+import com.enset.orderservice.events.ConfirmedOrderEvent;
 import com.enset.orderservice.query.dao.ItemsRepo;
 import com.enset.orderservice.query.dao.OrderRepo;
 import com.enset.orderservice.query.entity.Items;
 import com.enset.orderservice.query.entity.Order;
+import com.enset.shared.CreateOrderEvent;
+import com.enset.shared.ProductReservedEvent;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.axonframework.commandhandling.gateway.CommandGateway;
@@ -30,6 +33,7 @@ public class OrderEventHandler {
         Order order = Order.builder()
                 .id(createOrderEvent.id())
                 .clientId(createOrderEvent.clientId())
+                .addressDelivery(createOrderEvent.addressDelivery())
                 .deliveryDate(createOrderEvent.deleveryDate())
                 .orderDate(createOrderEvent.orderDate())
                 .statut(OrderStatus.PENDING)
@@ -45,6 +49,7 @@ public class OrderEventHandler {
         Items item = Items.builder()
                 .id(UUID.randomUUID().toString())
                 .order(order)
+                .productQuantity(productReservedEvent.quantity())
                 .productId(productReservedEvent.productId())
                 .unitPrice(productReservedEvent.unitPrice())
                 .discount(productReservedEvent.discount())
@@ -52,17 +57,18 @@ public class OrderEventHandler {
         itemsRepo.save(item);
         order.setItemsLength(order.getItemsLength() - 1);
         if (order.getItemsLength() == 0) {
+            System.out.println("dsfdssdss");
             commandGateway.send(new ConfiremedOrderCommand(order.getId()));
         }
     }
 
     @EventHandler
     @Transactional
-    public void handleOrderConfirmed(ConfiremedOrderCommand event) {
+    public void handleOrderConfirmed(ConfirmedOrderEvent event) {
 
-        Order order = orderRepo.findById(event.id())
+        Order order = orderRepo.findById(event.orderId())
                 .orElseThrow(() ->
-                        new RuntimeException("Order not found: " + event.id()));
+                        new RuntimeException("Order not found: " + event.orderId()));
 
         order.setStatut(OrderStatus.CONFIRMED);
 

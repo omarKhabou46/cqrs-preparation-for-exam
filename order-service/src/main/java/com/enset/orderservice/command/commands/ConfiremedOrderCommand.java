@@ -1,4 +1,4 @@
-package com.enset.orderservice.commands;
+package com.enset.orderservice.command.commands;
 
 import org.axonframework.modelling.command.TargetAggregateIdentifier;
 

@@ -1,7 +1,7 @@
-package com.enset.orderservice.commands;
+package com.enset.orderservice.command.commands;
 
-import com.enset.orderservice.command.dto.ItemsDTO;
-import com.enset.orderservice.enumiration.OrderStatus;
+import com.enset.shared.ItemsDTO;
+import com.enset.shared.enumiration.OrderStatus;
 import org.axonframework.modelling.command.TargetAggregateIdentifier;
 
 import java.time.LocalDateTime;

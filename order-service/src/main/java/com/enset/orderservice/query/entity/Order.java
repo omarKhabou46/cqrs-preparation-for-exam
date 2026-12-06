@@ -11,6 +11,7 @@ import java.util.Set;
 
 @Entity
 @Getter @Setter @AllArgsConstructor @NoArgsConstructor @Builder
+@Table(name = "orders")
 public class Order {
     @Id
     private String id;
@@ -19,10 +20,9 @@ public class Order {
     private LocalDateTime orderDate;
     private LocalDateTime deliveryDate;
     private String addressDelivery;
-    @Transient
     private int itemsLength;
     @Enumerated(value = EnumType.STRING)
     private OrderStatus statut;
-    @OneToMany(mappedBy = "order")
+    @OneToMany(mappedBy = "order", fetch = FetchType.EAGER)
     private Set<Items> itemsSet = new HashSet<>();
 }

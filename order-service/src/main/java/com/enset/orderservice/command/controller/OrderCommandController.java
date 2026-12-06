@@ -1,8 +1,8 @@
 package com.enset.orderservice.command.controller;
 
 import com.enset.orderservice.command.dto.OrderDTO;
-import com.enset.orderservice.commands.CreateOrderCommand;
-import com.enset.orderservice.enumiration.OrderStatus;
+import com.enset.orderservice.command.commands.CreateOrderCommand;
+import com.enset.shared.enumiration.OrderStatus;
 import lombok.RequiredArgsConstructor;
 import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.springframework.web.bind.annotation.PostMapping;

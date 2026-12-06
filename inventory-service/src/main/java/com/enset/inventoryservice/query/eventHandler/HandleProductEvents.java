@@ -2,11 +2,11 @@ package com.enset.inventoryservice.query.eventHandler;
 
 import com.enset.inventoryservice.events.CreateCategoryEvent;
 import com.enset.inventoryservice.events.CreateProductEvent;
-import com.enset.inventoryservice.events.ProductReservedEvent;
 import com.enset.inventoryservice.query.dao.CategoryRepo;
 import com.enset.inventoryservice.query.dao.ProductRepo;
 import com.enset.inventoryservice.query.entite.Category;
 import com.enset.inventoryservice.query.entite.Product;
+import com.enset.shared.ProductReservedEvent;
 import lombok.RequiredArgsConstructor;
 import org.axonframework.eventhandling.EventHandler;
 import org.springframework.stereotype.Component;
